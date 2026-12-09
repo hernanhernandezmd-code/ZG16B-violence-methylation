@@ -1,0 +1,9 @@
+cohorte,analisis,n,k,p_binomial,p_perm_conteo,suma_t,p_perm_suma,nulo_p_8de8,nulo_p_7omas,t_compuesto,p_compuesto_una_cola
+GSE239521,prediccion,123,7,0.0352,0.286,3.12,0.317,0.16,0.286,0.483,0.315
+GSE239521,interaccion con la edad,123,8,0.00391,0.135,13.2,0.0138,0.135,0.268,,
+GSE239521,mitad menor,61,0,1,1,-7.64,0.869,0.158,0.292,,
+GSE239521,mitad mayor,62,8,0.00391,0.158,10.1,0.0699,0.158,0.289,,
+GSE239520,prediccion,85,0,1,1,-10.8,0.934,0.234,0.33,-1.22,0.887
+GSE239520,interaccion con la edad,85,8,0.00391,0.242,6,0.2,0.242,0.339,,
+GSE239520,mitad menor,42,1,0.996,0.775,-6.55,0.815,0.219,0.328,,
+GSE239520,mitad mayor,43,0,1,1,-5.53,0.779,0.244,0.344,,

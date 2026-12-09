@@ -18,11 +18,11 @@ authors:
     affiliation: "Universidad de Santander (UDES), Bucaramanga, Colombia"
 repository-code: "https://github.com/hernanhernandezmd-code/ZG16B-violence-methylation"
 license-url: "https://github.com/hernanhernandezmd-code/ZG16B-violence-methylation/blob/master/LICENSE"
-version: "1.0"
-date-released: "2026-10-31"
+version: "1.1"
+date-released: "2026-12-09"
 preferred-citation:
   type: article
-  title: "Aberrant ZG16B Promoter DNA Methylation in Oral Tissue of Individuals Exposed to Interpersonal Violence: an epigenome-wide analysis of graded exposure with directional replication"
+  title: "Aberrant ZG16B Promoter DNA Methylation in Oral Tissue of Individuals Exposed to Interpersonal Violence: A Family-Level Epigenome-Wide Analysis of Graded Exposure With a Prespecified Directional Test"
   authors:
     - family-names: "Hernández Hincapié"
       given-names: "Hernán Guillermo"

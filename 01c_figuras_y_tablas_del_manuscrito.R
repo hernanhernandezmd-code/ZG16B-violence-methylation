@@ -60,28 +60,31 @@ tiff(file.path(OUT, "HernandezFig1.tif"), width = 6, height = 3.4, units = "in",
 par(mfrow = c(1, 2), mar = c(4, 4.2, 2.4, .8), family = "sans",
     cex.axis = .85, tcl = -0.3, mgp = c(2.4, .6, 0))
 o <- -log10(sort(ttM$p)); e <- -log10(ppoints(nrow(ttM)))    # observed and expected
-k <- unique(round(seq(1, length(o), length.out = 20000)))    # thinning of the QQ plot
+k <- unique(c(seq_len(2000),                                 # the 2,000 smallest p values, all drawn
+              round(seq(2000, length(o), length.out = 20000))))   # the rest, thinned for legibility
 plot(e[k], o[k], pch = 20, cex = .35, xlab = expression(Expected~-log[10](p)),
      ylab = expression(Observed~-log[10](p)), main = "(a) Quantile-quantile plot",
      cex.main = .95, font.main = 1)
 abline(0, 1, col = "grey55")
 legend("topleft", legend = bquote(lambda == .(sprintf("%.3f", lambdaM))),
        bty = "n", cex = .95)
-mh <- merge(ttM, an[, .(cpg, chr, pos)], by = "cpg")[chr %in% paste0("chr", 1:22)]
-mh[, cn := as.integer(sub("chr", "", chr))]
-setorder(mh, cn, pos); mh[, idx := .I]                       # cumulative position
+mh <- merge(ttM, an[, .(cpg, chr, pos)], by = "cpg")         # every analyzed probe, X and Y included
+mh[, cn := match(sub("chr", "", chr), c(1:22, "X", "Y"))]    # chromosome order: 1 to 22, X, Y
+stopifnot(nrow(mh) == nrow(ttM), !anyNA(mh$cn))
+setorder(mh, cn, pos); mh[, idx := .I]                       # probes in genomic order
 # No thinning: any sampling conditioned on p creates a density step at the cut-off that reads as a
 # feature of the data; at this resolution all 736,065 probes fit
 s2 <- mh
 plot(s2$idx, -log10(s2$p), pch = 20, cex = .3,
      col = ifelse(s2$cn %% 2 == 0, "grey70", "grey35"),      # alternating chromosome shades
-     xlab = "Chromosome", ylab = expression(-log[10](p)), xaxt = "n",
+     xlab = "", ylab = expression(-log[10](p)), xaxt = "n",
      main = "(b) Genome-wide results", cex.main = .95, font.main = 1)
+title(xlab = "Chromosome", line = 2.6)
 ejes <- mh[, .(m = mean(idx)), by = cn]                      # center of each chromosome
-axis(1, at = ejes[cn %% 2 == 1]$m, labels = ejes[cn %% 2 == 1]$cn,   # odd chromosomes above,
-     tick = FALSE, cex.axis = .55, line = -.9)
-axis(1, at = ejes[cn %% 2 == 0]$m, labels = ejes[cn %% 2 == 0]$cn,   # even below, so all 22 fit
-     tick = FALSE, cex.axis = .55, line = -.35)
+ejes[, rot := c(1:22, "X", "Y")[cn]]
+for (fila in 0:2)                                            # labels on three rows, so all 24 fit
+  mtext(ejes[(cn - 1) %% 3 == fila]$rot, side = 1, at = ejes[(cn - 1) %% 3 == fila]$m,
+        line = .02 + .5 * fila, cex = .42)
 abline(h = -log10(max(ttM$p[ttM$fdr < 0.05])), col = "grey45")   # FDR threshold
 zgp <- mh[cpg %in% LOCUS$cpg]                                # ZG16B probes highlighted
 points(zgp$idx, -log10(zgp$p), pch = 1, cex = 1.2)
@@ -216,7 +219,7 @@ for (p_ in paneles) {                                        # one panel per coh
        xlab = "Position on chromosome 16 (kb, hg19)",
        ylab = "Coefficient (M-value)", main = p_$t, cex.main = 1, font.main = 1)
   abline(h = 0, col = "grey60")
-  abline(v = 2879.771, col = "grey75")                       # TSS1500/TSS200 boundary
+  abline(v = 2879.973, col = "grey75")                       # TSS1500/TSS200 boundary: 200 bp upstream of the TSS (2,880,173)
   segments(dd$kb, 0, dd$kb, dd$b, col = "grey50")
   points(dd$kb, dd$b, pch = ifelse(dd$region == "TSS200", 19, 17), cex = 1.5)   # circles TSS200, triangles TSS1500
   legend("bottomleft", c("TSS1500", "TSS200"), pch = c(17, 19), bty = "n",

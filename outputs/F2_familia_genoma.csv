@@ -1,0 +1,26 @@
+cantidad,valor
+n,116
+familias,42
+ICC mediana (3000 sondas),0.08384
+ICC P25,0.002927
+ICC P75,0.1832
+n efectivo en la ICC mediana,97.86
+lambda primario,1.033
+FDR<0.05 primario,22
+lambda entre familias,0.9282
+FDR<0.05 entre familias,0
+FDR minimo entre familias,0.3826
+permutaciones,2000
+FDR<0.05 observado con puntaje familiar,7
+nulo: mediana de FDR<0.05,2
+nulo: proporcion con >=1 FDR<0.05,0.707
+nulo: proporcion con >=22 FDR<0.05,0.1305
+p empirico de >=22 FDR<0.05,0.1309
+nulo: lambda mediana,1.157
+nulo: lambda P2.5,0.8166
+nulo: lambda P97.5,2.076
+max|t| observado,6.14
+nulo: P95 de max|t|,6.753
+interaccion edad descubrimiento: k de 8,7
+interaccion edad descubrimiento: p permutacion (conteo),0.3353
+interaccion edad descubrimiento: p permutacion (suma de t),0.2169
